@@ -1,0 +1,38 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'brand' | 'light' | 'dark';
+  class?: string;
+}
+
+const { size = 28, variant = 'brand', class: className = '' } = Astro.props;
+
+const palette =
+  variant === 'light'
+    ? { bg: 'transparent', fg: '#F2C61F', accent: '#FFFFFF' }
+    : variant === 'dark'
+      ? { bg: '#12141A', fg: '#F2C61F', accent: '#F2C61F' }
+      : { bg: '#1E468C', fg: '#F2C61F', accent: '#F2C61F' };
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+>
+  {variant !== 'light' && <rect width="64" height="64" rx="11" fill={palette.bg} />}
+  <!-- Stylized CDL Monogram inspired by Clark Dula Law Office emblem -->
+  <path
+    d="M25 13H37C45.284 13 50 18.2 50 27.5C50 36.8 45.284 42 37 42H25V37H36.5C41.8 37 44.5 33.8 44.5 27.5C44.5 21.2 41.8 18 36.5 18H30.5V42H25V13Z"
+    fill={palette.fg}
+  />
+  <path
+    d="M31 23.5H23.5C19.6 23.5 17.5 25.6 17.5 29.5C17.5 33.4 19.6 35.5 23.5 35.5H31V40.5H23C16.2 40.5 12 36.3 12 29.5C12 22.7 16.2 18.5 23 18.5H31V23.5Z"
+    fill={palette.accent}
+  />
+  <path d="M31 32H36.5V46H51V51H31V32Z" fill={palette.fg} />
+</svg>
