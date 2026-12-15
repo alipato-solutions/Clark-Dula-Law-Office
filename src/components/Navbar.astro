@@ -1,6 +1,6 @@
 ---
 import { firm } from '../data/firm';
-import CdlLogoMark from './CdlLogoMark.astro';
+import MloLogoMark from './MloLogoMark.astro';
 import PixelArrow from './PixelArrow.astro';
 
 const navLinks = [
@@ -12,19 +12,19 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border">
+<header class="sticky top-0 z-50 bg-[#FAF8F4]/95 backdrop-blur-md border-t-2 border-t-brand-gold border-b border-border">
   <div class="section-container h-16 flex items-center justify-between gap-2 sm:gap-4">
-    <!-- Brand Wordmark + CDL Monogram Emblem -->
-    <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-      <div class="p-0.5 bg-canvas border border-border rounded-[5px] group-hover:border-brand/40 transition-colors shrink-0">
-        <CdlLogoMark size={24} variant="brand" />
+    <!-- Brand Wordmark + Muyrong Law Office Emblem -->
+    <a href="#" class="flex items-center gap-2.5 group min-w-0">
+      <div class="p-0.5 bg-white border border-border-strong rounded-[5px] group-hover:border-brand transition-colors shrink-0 shadow-2xs">
+        <MloLogoMark size={28} variant="brand" />
       </div>
-      <div class="flex items-baseline gap-2 min-w-0">
-        <span class="font-semibold tracking-[-0.03em] text-[13.5px] lg:text-[15.5px] text-ink whitespace-nowrap">
-          clark dula law office
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-serif font-semibold tracking-[0.04em] uppercase text-[13.5px] lg:text-[15px] text-ink whitespace-nowrap">
+          Muyrong Law Office
         </span>
-        <span class="hidden xl:inline-block font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5 rounded bg-brand-tint text-brand font-medium shrink-0">
-          CDL
+        <span class="hidden xl:inline-block font-mono text-[9.5px] tracking-[0.16em] uppercase px-1.5 py-0.5 rounded-[3px] bg-brand-tint border border-brand/25 text-brand font-semibold shrink-0">
+          MLO
         </span>
       </div>
     </a>
@@ -45,12 +45,12 @@ const navLinks = [
     <div class="flex items-center gap-2 shrink-0">
       <a
         href="#contact"
-        class="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-[12.5px] sm:text-[13px] font-medium pl-3 sm:pl-3.5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-[5px] transition-colors shadow-xs whitespace-nowrap"
+        class="inline-flex items-center gap-2 bg-brand-obsidian hover:bg-brand-walnut text-white text-[12.5px] sm:text-[13px] font-medium pl-3 sm:pl-3.5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-[5px] border border-brand-gold/30 transition-colors shadow-xs whitespace-nowrap"
       >
         <span class="hidden sm:inline">Book a consultation</span>
         <span class="sm:hidden">Consult</span>
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-white/15 shrink-0">
-          <PixelArrow size={12} color="#FFFFFF" />
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-brand-gold/18 shrink-0">
+          <PixelArrow size={12} color="#E6C87D" />
         </span>
       </a>
 
@@ -69,18 +69,19 @@ const navLinks = [
   </div>
 
   <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-white px-5 py-4 space-y-1">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-[#FAF8F4] px-5 py-4 space-y-1">
     {navLinks.map((link) => (
       <a
         href={link.href}
-        class="mobile-nav-link block py-2.5 px-3 text-[14px] font-medium text-ink-secondary hover:text-ink hover:bg-canvas rounded-[5px]"
+        class="mobile-nav-link block py-2.5 px-3 text-[14px] font-medium text-ink-secondary hover:text-ink hover:bg-surface rounded-[5px]"
       >
         {link.label}
       </a>
     ))}
     <div class="pt-3 mt-2 border-t border-border flex flex-col gap-1.5 text-[12px] text-ink-secondary font-mono">
       <a href={firm.phoneHref} class="hover:text-brand">{firm.phoneLocal}</a>
-      <span>{firm.hours}</span>
+      <a href={firm.mobileHref} class="hover:text-brand">{firm.mobileLocal}</a>
+      <span>{firm.hoursFull}</span>
     </div>
   </div>
 </header>

@@ -9,9 +9,9 @@ import PixelArrow from './PixelArrow.astro';
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
         <p class="eyebrow mb-3">03 • PRACTICE AREAS</p>
-        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+        <h2 class="font-serif text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-ink">
           Five practices. One<br />
-          principled legal standard.
+          <span class="italic font-normal text-brand">disciplined legal standard.</span>
         </h2>
       </div>
       <a
@@ -19,8 +19,8 @@ import PixelArrow from './PixelArrow.astro';
         class="self-start md:self-auto inline-flex items-center gap-2.5 text-[13px] font-medium text-ink hover:text-brand transition-colors group"
       >
         <span>Discuss your matter</span>
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-[4px] bg-brand text-white group-hover:bg-brand-hover transition-colors">
-          <PixelArrow size={12} color="#FFFFFF" />
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-[4px] bg-brand-obsidian text-brand-ice group-hover:bg-brand-walnut border border-brand-gold/30 transition-colors">
+          <PixelArrow size={12} color="#E6C87D" />
         </span>
       </a>
     </div>
@@ -64,7 +64,7 @@ import PixelArrow from './PixelArrow.astro';
                     class="inquire-practice-btn mt-4 inline-flex items-center gap-2 text-[12.5px] font-medium text-brand hover:text-brand-hover cursor-pointer"
                   >
                     <span>Inquire about {practice.title}</span>
-                    <PixelArrow size={11} color="#1842D6" />
+                    <PixelArrow size={11} color="#8A651F" />
                   </button>
                 </div>
                 <div class="md:col-span-7 bg-white border border-border rounded-[6px] p-4 sm:p-5">
@@ -128,7 +128,7 @@ import PixelArrow from './PixelArrow.astro';
         }
       }
       if (msg && !msg.value.trim()) {
-        msg.value = `Hello Clark Dula Law Office, I would like to inquire about ${practiceName}.`;
+        msg.value = `Hello Muyrong Law Office, I would like to inquire about ${practiceName}.`;
       }
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     });

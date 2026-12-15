@@ -6,27 +6,27 @@ import PixelArrow from './PixelArrow.astro';
 
 <section id="testimonials" class="py-16 md:py-24 border-b border-border bg-canvas">
   <div class="section-container">
-    <!-- Top Row: Headline + Giant Dot-Matrix 4.9 Rating -->
+    <!-- Top Row: Headline + Giant Dot-Matrix Firm Emblem -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
       <div>
-        <p class="eyebrow mb-3">06 • CLIENT PERSPECTIVES</p>
-        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
-          Clients on working with<br />
-          a firm that answers.
+        <p class="eyebrow mb-3">06 • COURTROOM RECORD & HIGHLIGHTS</p>
+        <h2 class="font-serif text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-ink">
+          Grounded legal work,<br />
+          <span class="italic font-normal text-brand">proven in practice.</span>
         </h2>
       </div>
 
       <div class="sm:text-right shrink-0">
-        <div class="w-[155px] sm:w-[190px] sm:ml-auto bg-surface border border-border rounded-[6px] p-3">
-          <DotMatrixText text="4.9" color="#12141A" dotOpacity={0.78} bgOpacity={0.08} />
+        <div class="w-[155px] sm:w-[190px] sm:ml-auto bg-brand-obsidian border border-brand-gold/35 rounded-[6px] p-3 shadow-xs">
+          <DotMatrixText text="mlo" color="#E6C87D" dotOpacity={0.92} bgOpacity={0.12} />
         </div>
         <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mt-2">
-          CLIENT SATISFACTION • ANGELES CITY
+          ON-THE-GROUND ADVOCACY • ANGELES CITY
         </p>
       </div>
     </div>
 
-    <!-- Interactive Split Testimonial Box (Exact Reference Structure) -->
+    <!-- Interactive Split Case Highlight Box -->
     <div class="grid lg:grid-cols-12 border border-border rounded-[8px] overflow-hidden bg-surface/65">
       <!-- Left Column: Selectable Matter Category Tabs -->
       <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between">
@@ -58,7 +58,7 @@ import PixelArrow from './PixelArrow.astro';
 
         <div class="p-5 border-t border-border bg-canvas/50">
           <p class="text-[11.5px] leading-[1.5] text-ink-muted">
-            Illustrative client feedback reflecting our core practice areas. Prior outcomes do not guarantee a similar result in future matters.
+            Published litigation highlights from Muyrong Law Office. Prior case outcomes do not guarantee a similar result in future legal matters.
           </p>
         </div>
       </div>
@@ -75,14 +75,14 @@ import PixelArrow from './PixelArrow.astro';
             <div>
               <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-border">
                 <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted">
-                  CASE {t.index} • CLIENT STATEMENT
+                  DISPATCH {t.index} • FIRM RECORD
                 </span>
                 <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand">
                   {t.category}
                 </span>
               </div>
 
-              <blockquote class="text-[20px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em] text-ink">
+              <blockquote class="font-serif text-[20px] sm:text-[24px] font-normal leading-[1.4] tracking-[-0.01em] text-ink">
                 “{t.quote}”
               </blockquote>
 
@@ -94,7 +94,7 @@ import PixelArrow from './PixelArrow.astro';
 
             <div class="mt-8 pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-[5px] bg-brand-navy text-white font-mono text-[12px] font-semibold">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-[5px] bg-brand-obsidian text-brand-ice border border-brand-gold/30 font-mono text-[12px] font-semibold">
                   {t.initials}
                 </span>
                 <div>
@@ -107,7 +107,7 @@ import PixelArrow from './PixelArrow.astro';
                 type="button"
                 class="next-testimonial-btn inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.1em] uppercase px-3 py-2 rounded-[4px] border border-border bg-canvas hover:bg-surface text-ink transition-colors cursor-pointer"
               >
-                <span>Next testimonial</span>
+                <span>Next highlight</span>
                 <PixelArrow size={10} color="#12141A" />
               </button>
             </div>

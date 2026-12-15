@@ -1,0 +1,39 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'brand' | 'light' | 'dark';
+  class?: string;
+}
+
+const { size = 28, variant = 'brand', class: className = '' } = Astro.props;
+
+const imgClass =
+  variant === 'light'
+    ? 'invert mix-blend-screen object-contain'
+    : variant === 'dark'
+      ? 'invert mix-blend-screen object-contain'
+      : 'mix-blend-multiply object-contain';
+
+const wrapperClass =
+  variant === 'dark'
+    ? 'inline-flex items-center justify-center rounded-[5px] bg-ink p-0.5'
+    : variant === 'brand'
+      ? 'inline-flex items-center justify-center rounded-[4px] bg-white'
+      : 'inline-flex items-center justify-center';
+---
+
+<span
+  class={`${wrapperClass} ${className}`}
+  style={`width: ${size}px; height: ${size}px;`}
+  aria-hidden="true"
+>
+  <img
+    src="/images/muyrong/logo.jpg"
+    alt=""
+    width={size}
+    height={size}
+    class={`w-full h-full ${imgClass}`}
+    loading="eager"
+    decoding="async"
+  />
+</span>

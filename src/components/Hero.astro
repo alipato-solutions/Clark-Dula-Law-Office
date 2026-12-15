@@ -1,52 +1,76 @@
 ---
 import { firm, quickTopics } from '../data/firm';
-import DotScalesArt from './DotScalesArt.astro';
 import PixelArrow from './PixelArrow.astro';
-import CdlLogoMark from './CdlLogoMark.astro';
+import MloLogoMark from './MloLogoMark.astro';
 ---
 
-<section class="bg-hero-grid text-white border-b border-brand-deep relative overflow-hidden">
-  <!-- Subtle ambient highlight -->
-  <div
-    class="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
-    style="background: radial-gradient(circle, #7CA3FF 0%, transparent 70%);"
-  ></div>
+<section class="bg-[#141210] text-[#FAF8F4] border-b border-brand-gold/30 relative overflow-hidden">
+  <!-- Full-bleed Hero Background Portrait (Atty. Archie Muyrong & Law Library) -->
+  <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <img
+      src="/images/muyrong/hero-bg.jpg"
+      alt=""
+      class="w-full h-full object-cover object-[72%_18%] lg:object-[center_20%]"
+      loading="eager"
+      decoding="async"
+    />
+    <!-- Smooth left-to-right obsidian editorial scrim: dark behind copy, open across Atty. Archie on the right -->
+    <div
+      class="absolute inset-0 hidden lg:block"
+      style="background: linear-gradient(95deg, rgba(16, 13, 10, 0.96) 0%, rgba(16, 13, 10, 0.90) 36%, rgba(18, 15, 12, 0.62) 54%, rgba(20, 17, 13, 0.18) 76%, rgba(16, 13, 10, 0.34) 100%);"
+    ></div>
+    <!-- Mobile/tablet balanced scrim -->
+    <div
+      class="absolute inset-0 lg:hidden"
+      style="background: linear-gradient(180deg, rgba(16, 13, 10, 0.84) 0%, rgba(16, 13, 10, 0.72) 55%, rgba(16, 13, 10, 0.88) 100%);"
+    ></div>
+    <!-- Subtle top & bottom depth vignette -->
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(16, 13, 10, 0.42) 0%, rgba(16, 13, 10, 0) 28%, rgba(16, 13, 10, 0) 68%, rgba(16, 13, 10, 0.78) 100%);"
+    ></div>
+    <!-- Subtle vertical gold slat grid concentrated on the dark left side -->
+    <div
+      class="absolute inset-0 opacity-60"
+      style="background-image: repeating-linear-gradient(to right, rgba(212, 175, 94, 0.065) 0px, rgba(212, 175, 94, 0.065) 1px, transparent 1px, transparent 28px); mask-image: linear-gradient(90deg, black 0%, black 42%, transparent 68%); -webkit-mask-image: linear-gradient(90deg, black 0%, black 42%, transparent 68%);"
+    ></div>
+  </div>
 
   <div class="section-container py-12 md:py-16 lg:py-20 relative z-10">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
       <!-- Left Column: Copy + Interactive Legal Intake -->
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-white/10 border border-white/15">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-ice"></span>
-          <span class="eyebrow-light !text-white/90">{firm.heroEyebrow}</span>
+      <div class="lg:col-span-6 space-y-6 flex flex-col justify-center">
+        <div class="inline-flex self-start items-center gap-2 px-2.5 py-1 rounded-[4px] bg-brand-obsidian/80 backdrop-blur-xs border border-brand-gold/35">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+          <span class="eyebrow-light !text-brand-ice">{firm.heroEyebrow}</span>
         </div>
 
-        <h1 class="text-[40px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.04] tracking-[-0.035em]">
-          <span class="block text-white">{firm.heroHeadlineMain}</span>
-          <span class="block text-brand-ice">{firm.heroHeadlineAccent}</span>
+        <h1 class="font-serif text-[40px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.06] tracking-[-0.02em] drop-shadow-xs">
+          <span class="block text-[#FAF8F4]">{firm.heroHeadlineMain}</span>
+          <span class="block text-brand-ice italic font-normal mt-0.5">{firm.heroHeadlineAccent}</span>
         </h1>
 
-        <p class="text-[15px] sm:text-[16px] leading-[1.6] text-white/80 max-w-lg">
+        <p class="text-[15px] sm:text-[16px] leading-[1.65] text-white/84 max-w-lg">
           {firm.heroDescription}
         </p>
 
-        <!-- Interactive Legal Issue Intake Box (matches reference hero search/intake widget) -->
-        <div class="bg-[#1131A6]/85 backdrop-blur-md border border-white/18 rounded-[8px] p-3.5 sm:p-4 max-w-xl shadow-lg">
+        <!-- Interactive Legal Issue Intake Box -->
+        <div class="bg-[#181410]/88 backdrop-blur-md border border-brand-gold/28 rounded-[8px] p-3.5 sm:p-4 max-w-xl shadow-2xl">
           <form id="hero-intake-form" class="flex items-center gap-2.5">
             <label for="hero-issue-input" class="sr-only">Describe your legal concern</label>
             <input
               id="hero-issue-input"
               type="text"
-              placeholder="Describe your notarial, legal, or immigration concern..."
-              class="w-full bg-white/10 focus:bg-white/15 text-white placeholder:text-white/55 text-[14px] px-3.5 py-2.5 rounded-[5px] border border-white/12 focus:border-white/40 focus:outline-none transition-colors"
+              placeholder="Describe your criminal, civil, labor, or commercial concern..."
+              class="w-full bg-white/8 focus:bg-white/14 text-white placeholder:text-white/55 text-[14px] px-3.5 py-2.5 rounded-[5px] border border-white/14 focus:border-brand-gold/65 focus:outline-none transition-colors"
             />
             <button
               type="submit"
-              class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-[5px] bg-white hover:bg-brand-tint text-brand transition-colors cursor-pointer"
+              class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-[5px] bg-brand-gold hover:bg-brand-ice text-brand-deep transition-colors cursor-pointer shadow-xs"
               aria-label="Start legal consultation"
               title="Proceed to consultation form"
             >
-              <PixelArrow size={14} color="#1842D6" />
+              <PixelArrow size={14} color="#141210" />
             </button>
           </form>
 
@@ -55,7 +79,7 @@ import CdlLogoMark from './CdlLogoMark.astro';
               <button
                 type="button"
                 data-hero-topic={topic}
-                class="hero-topic-chip text-[11px] font-medium text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/12 px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer"
+                class="hero-topic-chip text-[11px] font-medium text-white/88 hover:text-brand-ice bg-white/8 hover:bg-brand-gold/18 border border-white/14 hover:border-brand-gold/45 px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer"
               >
                 {topic}
               </button>
@@ -64,47 +88,42 @@ import CdlLogoMark from './CdlLogoMark.astro';
         </div>
 
         <!-- Direct Contact Micro-strip -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-mono text-[11px] text-white/70">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-mono text-[11px] text-white/75">
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-emerald-300 rounded-full"></span>
+            <span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>
             {firm.cityLabel}
           </span>
-          <a href={firm.phoneHref} class="hover:text-white transition-colors">
+          <a href={firm.phoneHref} class="hover:text-brand-ice transition-colors">
             TEL: {firm.phoneLocal}
           </a>
           <span>{firm.hours}</span>
         </div>
       </div>
 
-      <!-- Right Column: Dot-Matrix Scales of Justice + Floating Firm HUD -->
-      <div class="lg:col-span-6">
-        <div class="relative bg-[#1336B5]/70 border border-white/15 rounded-[10px] p-6 sm:p-8 overflow-hidden">
-          <!-- Subtle corner crosshairs -->
-          <div class="flex items-center justify-between mb-4 font-mono text-[10px] tracking-[0.14em] text-white/55 uppercase">
-            <span class="inline-flex items-center gap-2">
-              <CdlLogoMark size={16} variant="light" />
-              CDL • NOTARY • LEGAL • IMMIGRATION
+      <!-- Right Column: Open Portrait Framing + Discreet Bottom-Right Architectural HUD -->
+      <div class="lg:col-span-6 flex flex-col justify-between items-start lg:items-end lg:min-h-[460px] gap-4">
+        <div class="hidden lg:inline-flex items-center gap-2 bg-[#14110E]/75 backdrop-blur-md border border-brand-gold/30 rounded-[5px] px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-brand-ice uppercase shadow-lg">
+          <MloLogoMark size={16} variant="light" />
+          <span>MLO • {firm.cityPostal}</span>
+        </div>
+
+        <!-- Compact Floating Architectural HUD Card seated cleanly below portrait -->
+        <div class="bg-[#120F0C]/88 backdrop-blur-md border border-brand-gold/35 rounded-[6px] p-4 w-full sm:w-auto sm:max-w-[315px] shadow-2xl">
+          <div class="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-brand-gold/20">
+            <span class="font-serif text-[11px] font-semibold tracking-[0.08em] uppercase text-brand-ice">
+              MUYRONG LAW OFFICE
             </span>
-            <span>{firm.cityPostal}</span>
+            <span class="font-mono text-[9.5px] text-emerald-400">● ACTIVE</span>
           </div>
-
-          <DotScalesArt />
-
-          <!-- Floating Architectural HUD Card (matching reference bottom-right overlay) -->
-          <div class="mt-5 sm:mt-0 sm:absolute sm:bottom-5 sm:right-5 bg-[#0D257E]/92 backdrop-blur-md border border-white/20 rounded-[6px] p-3.5 max-w-[280px] shadow-xl">
-            <div class="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-white/12">
-              <span class="font-mono text-[10px] tracking-widest uppercase text-brand-ice">
-                CLARK DULA LAW OFFICE
-              </span>
-              <span class="font-mono text-[10px] text-emerald-300">● ACTIVE</span>
-            </div>
-            <p class="text-[12px] text-white/90 leading-snug font-medium">
-              Notary Public · Legal Services · Immigration
-            </p>
-            <p class="mt-1.5 font-mono text-[10px] text-white/60">
-              RJ Bldg., Sto. Rosario, Sto. Domingo, Angeles City
-            </p>
-          </div>
+          <p class="text-[12.5px] text-white/95 leading-snug font-medium">
+            Atty. Archie Muyrong · Principal Counsel
+          </p>
+          <p class="mt-1 text-[11.5px] text-white/75 leading-snug">
+            Criminal · Civil · Labor · Commercial &amp; Arbitration
+          </p>
+          <p class="mt-1.5 font-mono text-[10px] text-brand-ice/75">
+            Unit 2E Rongui Bldg., Mac Arthur Hwy, Telabastagan
+          </p>
         </div>
       </div>
     </div>
@@ -128,7 +147,7 @@ import CdlLogoMark from './CdlLogoMark.astro';
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    routeToContact(heroInput?.value || 'I would like to book a legal consultation with Clark Dula Law Office.');
+    routeToContact(heroInput?.value || 'I would like to book a legal consultation with Muyrong Law Office.');
   });
 
   document.querySelectorAll<HTMLButtonElement>('.hero-topic-chip').forEach((chip) => {

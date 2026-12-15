@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Clark Dula Law Office — Notary Public, Legal Services & Immigration in Angeles City',
-  description = 'Clark Dula Law Office provides trusted legal representation, commissioned notary public services, immigration & naturalization counsel, litigation, and property legal assistance at RJ Building, Sto. Rosario, Sto. Domingo, Angeles City, Philippines.',
+  title = 'Muyrong Law Office — Criminal, Civil, Labor & Commercial Litigation in Angeles City',
+  description = 'Muyrong Law Office is a full-service law firm in Telabastagan, Angeles City, Pampanga providing legal advice and representation in criminal, civil, labor, and commercial litigation and arbitration.',
 } = Astro.props;
 ---
 
@@ -23,15 +23,15 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
       rel="stylesheet"
     />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/clark-dula/cover.jpg" />
+    <meta property="og:image" content="/images/muyrong/cover-atty-archie.jpg" />
     <meta property="og:type" content="website" />
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-brand selection:text-white">
+  <body class="bg-canvas text-ink antialiased selection:bg-brand-obsidian selection:text-brand-ice">
     <slot />
   </body>
 </html>

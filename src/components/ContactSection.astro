@@ -11,12 +11,12 @@ import PixelArrow from './PixelArrow.astro';
       <!-- Left Column: Two-Tone Headline + Trust Assurances + Direct Channels -->
       <div class="lg:col-span-5 flex flex-col justify-between gap-8">
         <div>
-          <h2 class="text-[34px] sm:text-[42px] lg:text-[46px] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+          <h2 class="font-serif text-[34px] sm:text-[42px] lg:text-[46px] font-medium leading-[1.06] tracking-[-0.02em] text-ink">
             Tell us what happened.<br />
-            <span class="text-brand">A lawyer replies in a day.</span>
+            <span class="text-brand italic font-normal">Let our lawyers step in.</span>
           </h2>
           <p class="mt-4 text-[14.5px] leading-[1.6] text-ink-secondary max-w-md">
-            Whether you need commissioned notarization, Philippine immigration guidance, or dedicated legal representation — Clark Dula Law Office is ready to assist.
+            Whether you need representation in criminal, civil, labor, or commercial litigation and arbitration — Muyrong Law Office is ready to assist.
           </p>
         </div>
 
@@ -24,9 +24,20 @@ import PixelArrow from './PixelArrow.astro';
           <!-- Direct Contact Box -->
           <div class="bg-white border border-border rounded-[6px] p-4 space-y-2.5 text-[13px]">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">CALL / SMS</span>
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">OFFICE LANDLINE</span>
               <a href={firm.phoneHref} class="font-medium text-ink hover:text-brand transition-colors">
                 {firm.phone}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t border-border pt-2.5">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">WHATSAPP / MOBILE</span>
+              <a
+                href={firm.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-ink hover:text-brand transition-colors"
+              >
+                {firm.mobile}
               </a>
             </div>
             <div class="flex items-center justify-between gap-2 border-t border-border pt-2.5">
@@ -43,16 +54,16 @@ import PixelArrow from './PixelArrow.astro';
                 rel="noopener noreferrer"
                 class="font-medium text-brand hover:underline text-right"
               >
-                RJ Bldg., Sto. Domingo, Angeles City ↗
+                Unit 2E Rongui Bldg., Telabastagan ↗
               </a>
             </div>
           </div>
 
-          <!-- 3 Assurance Items (Exact Reference Bottom-Left Stack) -->
+          <!-- 3 Assurance Items -->
           <div class="divide-y divide-border border-y border-border">
             <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
               <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">01</span>
-              <span>Reviewed directly by Counsel in Angeles City</span>
+              <span>Reviewed directly by Counsel in Telabastagan, Angeles City</span>
             </div>
             <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
               <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">02</span>
@@ -60,20 +71,20 @@ import PixelArrow from './PixelArrow.astro';
             </div>
             <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
               <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">03</span>
-              <span>Clear scope & upfront fees before any commitment</span>
+              <span>Open Mon–Fri 8 AM–5 PM &amp; Sat 8 AM–12 PM</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Structured Consultation Form Card (Exact Reference Match) -->
+      <!-- Right Column: Structured Consultation Form Card -->
       <div class="lg:col-span-7 bg-white border border-border rounded-[8px] p-6 sm:p-8 shadow-xs">
         <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
           <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted">
             MATTER INTAKE • CONFIDENTIAL
           </span>
           <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand font-semibold">
-            CLARK DULA LAW OFFICE
+            MUYRONG LAW OFFICE
           </span>
         </div>
 
@@ -102,7 +113,7 @@ import PixelArrow from './PixelArrow.astro';
                 name="contact"
                 type="text"
                 required
-                placeholder="0999 000 0000 or name@email.com"
+                placeholder="0917 000 0000 or name@email.com"
                 class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:outline-none transition-colors"
               />
             </div>
@@ -133,7 +144,7 @@ import PixelArrow from './PixelArrow.astro';
               name="message"
               rows="4"
               required
-              placeholder="Briefly describe your notarial need, immigration application, litigation matter, or legal question..."
+              placeholder="Briefly describe your criminal, civil, labor, commercial litigation, or arbitration concern..."
               class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:outline-none transition-colors resize-y"
             ></textarea>
           </div>
@@ -145,11 +156,11 @@ import PixelArrow from './PixelArrow.astro';
 
             <button
               type="submit"
-              class="shrink-0 inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-brand-hover text-white text-[13.5px] font-medium pl-5 pr-3 py-3 rounded-[5px] transition-colors cursor-pointer"
+              class="shrink-0 inline-flex items-center justify-center gap-2.5 bg-brand-obsidian hover:bg-brand-walnut text-white text-[13.5px] font-medium pl-5 pr-3 py-3 rounded-[5px] border border-brand-gold/35 transition-colors cursor-pointer"
             >
               <span>Send to a lawyer</span>
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-white/15">
-                <PixelArrow size={12} color="#FFFFFF" />
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-brand-gold/18">
+                <PixelArrow size={12} color="#E6C87D" />
               </span>
             </button>
           </div>
@@ -158,19 +169,19 @@ import PixelArrow from './PixelArrow.astro';
         <!-- Confirmation State -->
         <div id="consultation-success" class="hidden mt-5 p-5 rounded-[6px] bg-brand-tint border border-brand/25">
           <p class="font-mono text-[10px] tracking-widest uppercase text-brand font-semibold mb-1">
-            INQUIRY PREPARED • CLARK DULA LAW OFFICE
+            INQUIRY PREPARED • MUYRONG LAW OFFICE
           </p>
           <p class="text-[14px] font-medium text-ink">
             Thank you, <span id="confirm-name">client</span>. Your consultation brief has been prepared for review by our legal team.
           </p>
           <p class="text-[13px] text-ink-secondary mt-1.5">
-            Want an immediate channel? Send this brief directly via email or call us at <a href={firm.phoneHref} class="text-brand font-medium underline">{firm.phoneLocal}</a>.
+            Want an immediate channel? Send this brief directly via email, WhatsApp, or call us at <a href={firm.phoneHref} class="text-brand font-medium underline">{firm.phoneLocal}</a>.
           </p>
           <div class="mt-3.5 flex flex-wrap gap-2.5">
             <a
               id="confirm-mailto-link"
               href={`mailto:${firm.email}`}
-              class="inline-flex items-center gap-2 bg-brand text-white text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:bg-brand-hover transition-colors"
+              class="inline-flex items-center gap-2 bg-brand-obsidian text-white text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:bg-brand-walnut transition-colors"
             >
               Open in Email App ↗
             </a>
@@ -181,6 +192,14 @@ import PixelArrow from './PixelArrow.astro';
               class="inline-flex items-center gap-2 bg-white border border-border text-ink text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:border-brand/40 transition-colors"
             >
               Chat on WhatsApp ↗
+            </a>
+            <a
+              href={firm.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-white border border-border text-ink text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:border-brand/40 transition-colors"
+            >
+              Message on Facebook ↗
             </a>
           </div>
         </div>
@@ -205,7 +224,7 @@ import PixelArrow from './PixelArrow.astro';
 
     if (confirmName) confirmName.textContent = name || 'there';
 
-    const subject = encodeURIComponent(`[Clark Dula Law Office] ${practice} — ${name}`);
+    const subject = encodeURIComponent(`[Muyrong Law Office] ${practice} — ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nContact: ${contact}\nPractice Area: ${practice}\n\nLegal Concern:\n${message}`
     );
